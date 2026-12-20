@@ -117,7 +117,8 @@ const SEED=[
 {id:11,purpose:"living",relevance:"relevant",city:"רחובות",address:"דירת גן, נפתלי בן אפרים, שכונת אפרים",type:"new",price:4150000,rooms:5,sqm:127,rent:8500,img:"naftali-plan.jpg",videoChunks:12,status:"partial",url:"https://www.facebook.com/reel/1622342916312899/",notes:"פרויקט נפתלי בן אפרים של יסודות איתנים (עסקת קומבינציה, 38% לבעלים): 38 יח״ד — 29 דירות בוטיק ו־9 צמודות קרקע, גוש 3698 חלקה 18, תוכנית רח/402/ג׳. לפי דוח החברה לבורסה (יוני 2026) השיווק החל, הבנייה טרם החלה וטרם נחתמו חוזי מכירה. בנובמבר 2026 ועדת הערר אישרה היתר ל־3 יח״ד בחלק המערבי של המגרש בנפתלי בן אפרים גדסי 19. שכונת אפרים בצפון־מערב רחובות, אופי כפרי וצמודי קרקע; דירת 4 חד׳ בשכונה נמכרה בממוצע כ־2.34M ומושכרת כ־6,400 ₪. לפי תוכנית הדירה: דירת גן 5 חדרים, מגרש 517 דגם A, דירה מס׳ 1, קומת קרקע, שטח דירה כ־127 מ״ר ושטח חצר/גינה פרטית כ־134 מ״ר. המחיר 4.15M נמסר על ידי אמיתי (כ־32,700 ₪ למ״ר בנוי, בלי לשקלל את הגינה); מועד אכלוס טרם אומת. שכירות 8,500 היא הערכה בלבד."},
 ];
 const KEY="pinui-binui-listings-v2";
-let listings;try{listings=JSON.parse(localStorage.getItem(KEY))||structuredClone(SEED);for(const sd of SEED){const ex=listings.find(l=>l.id===sd.id);if(!ex)listings.unshift(structuredClone(sd));else if(sd.id===11)Object.assign(ex,structuredClone(sd))}}catch(e){listings=structuredClone(SEED)}
+let deletedIds;try{deletedIds=new Set(JSON.parse(localStorage.getItem(KEY+"-deleted"))||[])}catch(e){deletedIds=new Set()}
+let listings;try{listings=JSON.parse(localStorage.getItem(KEY))||structuredClone(SEED);for(const sd of SEED){if(deletedIds.has(sd.id))continue;const ex=listings.find(l=>l.id===sd.id);if(!ex)listings.unshift(structuredClone(sd));else if(sd.id===11)Object.assign(ex,structuredClone(sd))}}catch(e){listings=structuredClone(SEED)}
 const fmt=n=>Math.round(n).toLocaleString("he-IL")+" ₪";
 const pct=n=>(n*100).toFixed(1)+"%";
 const statusLabel={verified:"מאומת",partial:"מאומת חלקית",unverified:"לא אומת"};
@@ -180,6 +181,7 @@ function calc(){
  const p=readCalc(),base=scenario(p);
  const cons=scenario({...p,years:p.years+3,newValue:p.newValue*0.9,rent:p.rent*0.9});
  const opt=scenario({...p,newValue:p.newValue*1.1,rent:p.rent*1.05});
+ const noRenewal=scenario({...p,newValue:p.price*Math.pow(1.03,p.years)});
  document.getElementById("calcResults").innerHTML=`
   <div class="result"><span>הון עצמי נדרש (כולל מס ועלויות)</span><b>${fmt(base.equity)}</b></div>
   <div class="result"><span>משכנתא / החזר חודשי</span><b>${fmt(base.loan)} / ${fmt(base.monthly)}</b></div>
@@ -189,10 +191,11 @@ function calc(){
  if(base.irr>=0.08){v.textContent="✅ שווה — בתנאי שהאימות והמסמכים תקינים";v.className="verdict good"}
  else if(base.irr>=0.05){v.textContent="⚠️ גבולי — תלוי במחיר, בלוח הזמנים ובאימות";v.className="verdict mid"}
  else{v.textContent="❌ לא שווה במספרים האלה";v.className="verdict bad"}
- document.getElementById("scenarioTable").innerHTML=`<tr><th>תרחיש</th><th>שנים לדירה חדשה</th><th>רווח כולל משוער</th><th>תשואה שנתית (IRR)</th></tr>
- <tr><td>שמרני (עיכוב 3 שנים, שווי −10%, שכירות −10%)</td><td>${p.years+3}</td><td>${fmt(cons.profit)}</td><td>${pct(cons.irr)}</td></tr>
- <tr><td>בסיס</td><td>${p.years}</td><td>${fmt(base.profit)}</td><td>${pct(base.irr)}</td></tr>
- <tr><td>אופטימי (שווי +10%, שכירות +5%)</td><td>${p.years}</td><td>${fmt(opt.profit)}</td><td>${pct(opt.irr)}</td></tr>`;
+ document.getElementById("scenarioTable").innerHTML=`<tr><th>תרחיש</th><th>שנים</th><th>תזרים חודשי</th><th>רווח כולל משוער</th><th>תשואה שנתית (IRR)</th></tr>
+ <tr><td>שמרני (עיכוב 3 שנים, שווי −10%, שכירות −10%)</td><td>${p.years+3}</td><td class="${cons.cashflowMonthly>=0?"good":"bad"}">${fmt(cons.cashflowMonthly)}</td><td>${fmt(cons.profit)}</td><td>${pct(cons.irr)}</td></tr>
+ <tr><td>בסיס</td><td>${p.years}</td><td class="${base.cashflowMonthly>=0?"good":"bad"}">${fmt(base.cashflowMonthly)}</td><td>${fmt(base.profit)}</td><td>${pct(base.irr)}</td></tr>
+ <tr><td>אופטימי (שווי +10%, שכירות +5%)</td><td>${p.years}</td><td class="${opt.cashflowMonthly>=0?"good":"bad"}">${fmt(opt.cashflowMonthly)}</td><td>${fmt(opt.profit)}</td><td>${pct(opt.irr)}</td></tr>
+ <tr><td>בלי פינוי־בינוי (רק עליית ערך 3% בשנה + שכירות)</td><td>${p.years}</td><td class="${noRenewal.cashflowMonthly>=0?"good":"bad"}">${fmt(noRenewal.cashflowMonthly)}</td><td>${fmt(noRenewal.profit)}</td><td>${pct(noRenewal.irr)}</td></tr>`;
 }
 window.calcFor=id=>{const l=listings.find(x=>x.id===id);if(!l)return;
  document.getElementById("cPrice").value=l.price;document.getElementById("cRent").value=l.rent||0;
@@ -203,7 +206,7 @@ let editingId=null;
 window.editListing=id=>{const l=listings.find(x=>x.id===id);editingId=id;const f=document.getElementById("editForm");
  for(const k of["city","address","price","rooms","sqm","rent","purpose","type","status","url","notes"])f.elements[k].value=l[k]??(k==="type"?"pinui":k==="purpose"?"investment":"");
  document.getElementById("dialogTitle").textContent="עריכת מודעה";document.getElementById("editDialog").showModal()};
-window.delListing=id=>{if(confirm("למחוק את המודעה?")){listings=listings.filter(x=>x.id!==id);save();render()}};
+window.delListing=id=>{if(confirm("למחוק את המודעה?")){listings=listings.filter(x=>x.id!==id);deletedIds.add(id);localStorage.setItem(KEY+"-deleted",JSON.stringify([...deletedIds]));save();render()}};
 document.getElementById("addBtn").onclick=()=>{editingId=null;document.getElementById("editForm").reset();
  document.getElementById("dialogTitle").textContent="מודעה חדשה";document.getElementById("editDialog").showModal()};
 document.getElementById("editForm").addEventListener("submit",e=>{
@@ -218,7 +221,7 @@ for(const id of["search","filterStatus","filterType","filterRelevance","sort"])d
 document.querySelectorAll("#purposeTabs .tab").forEach(b=>b.onclick=()=>{purposeFilter=b.dataset.purpose;
  document.querySelectorAll("#purposeTabs .tab").forEach(x=>x.classList.toggle("active",x===b));render()});
 fetch("archive-listings.json").then(r=>r.json()).then(arc=>{
- for(const a of arc)if(!listings.some(l=>l.id===a.id))listings.push(a);
+ for(const a of arc)if(!deletedIds.has(a.id)&&!listings.some(l=>l.id===a.id))listings.push(a);
  render();
 }).catch(()=>{});
 document.querySelectorAll("#calcPanel input").forEach(i=>i.addEventListener("input",calc));
