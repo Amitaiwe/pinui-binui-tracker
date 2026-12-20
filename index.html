@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המרוץ לדירה — נכסים ומחשבון כדאיות</title>
+<style>
+:root{--bg:#f7f7f7;--card:#ffffff;--card2:#fff7ed;--text:#1f2937;--muted:#6b7280;--accent:#ff7100;--accent-dark:#e65c00;--green:#059669;--amber:#d97706;--red:#dc2626;--border:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#fff;border-bottom:1px solid var(--border);padding:20px;position:sticky;top:0;z-index:10;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+header .wrap{max-width:1200px;margin:auto}h1{margin:0;font-size:28px}h1 .logo{color:var(--accent)}header p{color:var(--muted);margin:6px 0 0}
+main{max-width:1200px;margin:auto;padding:20px 20px 60px}
+.tabs{display:flex;gap:10px;margin:0 0 14px}.tabs .tab{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:99px;padding:10px 22px;font-size:16px}.tabs .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;background:#fff;padding:14px;border-radius:14px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+input,select,textarea{background:#fff;color:var(--text);border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid #fed7aa;border-color:var(--accent)}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+button:hover{background:var(--accent-dark)}button.ghost{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}button.danger{background:#fff;color:var(--red);border:1px solid #fecaca}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.card-img{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;color:#fff;font-weight:800;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.img-pinui{background:linear-gradient(135deg,#ff7100,#ffb347)}.img-apartment{background:linear-gradient(135deg,#0ea5e9,#38bdf8)}
+.img-house{background:linear-gradient(135deg,#059669,#34d399)}.img-new{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.card-img .icon{font-size:44px}.card-img.has-photo{padding:0;height:190px}.card-img img{width:100%;height:100%;object-fit:cover;display:block}.card video{width:100%;display:block;background:#000}.card-body{padding:16px 18px 18px}
+.card h3{margin:0 0 4px;font-size:18px}.price{font-size:26px;font-weight:800;color:var(--text)}
+.meta{color:var(--muted);font-size:14px;line-height:1.6}.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;margin:8px 0 2px}
+.b-verified{background:#d1fae5;color:#065f46}.b-partial{background:#fef3c7;color:#92400e}.b-unverified{background:#fee2e2;color:#991b1b}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0;text-align:center}
+.stats div{background:var(--card2);border-radius:10px;padding:8px 4px}.stats b{display:block;font-size:15px}.stats span{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button,.actions a{flex:1;text-align:center}
+a.btn{color:var(--accent-dark);border:1px solid var(--accent);border-radius:10px;padding:9px 12px;text-decoration:none;font-weight:700;background:#fff}
+section.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:28px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.form label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px;font-weight:600}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.result{background:var(--card2);border:1px solid #ffedd5;border-radius:12px;padding:14px}.result b{font-size:20px;display:block;margin-top:4px}.result span{color:var(--muted);font-size:13px}
+.verdict{font-size:22px;font-weight:800;margin-top:16px}.good{color:var(--green)}.mid{color:var(--amber)}.bad{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:9px;border-bottom:1px solid var(--border);text-align:right;font-size:14px}th{color:var(--muted)}
+.note{color:var(--muted);font-size:13px;line-height:1.6}dialog{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:16px;max-width:560px;width:92%;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+@media(max-width:640px){h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1><span class="logo">המרוץ</span> לדירה 🏠</h1>
+<p>כל הנכסים שראינו — פינוי־בינוי, דירות ובתים — עם סטטוס אימות ומחשבון כדאיות. הנתונים נשמרים בדפדפן שלך.</p>
+</div></header>
+<main>
+<div class="tabs" id="purposeTabs">
+<button data-purpose="" class="tab active">הכול</button>
+<button data-purpose="living" class="tab">🏡 מגורים</button>
+<button data-purpose="investment" class="tab">📈 השקעה</button>
+</div>
+<div class="toolbar">
+<input id="search" placeholder="חיפוש עיר / כתובת…" style="flex:2;min-width:180px">
+<select id="filterType"><option value="">כל הסוגים</option><option value="pinui">פינוי־בינוי</option><option value="apartment">דירה רגילה</option><option value="house">בית</option><option value="new">דירה על הנייר</option></select>
+<select id="filterRelevance"><option value="show">רלוונטי + חלקי</option><option value="relevant">רק רלוונטי</option><option value="partial">רק חלקי</option><option value="rejected">רק פסול</option><option value="all">הכול כולל פסול</option></select>
+<select id="filterStatus"><option value="">כל הסטטוסים</option><option value="verified">מאומת</option><option value="partial">מאומת חלקית</option><option value="unverified">לא אומת</option></select>
+<select id="sort"><option value="price">מחיר: מהזול</option><option value="yield">תשואה: מהגבוהה</option><option value="ppsqm">מחיר למ״ר: מהזול</option></select>
+<button id="addBtn">➕ הוספת מודעה</button>
+<button class="ghost" id="exportBtn">ייצוא</button>
+<button class="ghost" id="resetBtn">איפוס למודעות המקוריות</button>
+</div>
+<div id="cards" class="grid"></div>
+
+<section class="panel" id="calcPanel">
+<h2>🧮 מחשבון כדאיות</h2>
+<p class="note" id="calcTitle">בחר מודעה ולחץ ״חשב כדאיות״, או הזן נתונים ידנית.</p>
+<div class="form">
+<label>מחיר קנייה (₪)<input id="cPrice" type="number" value="1150000"></label>
+<label>שכירות חודשית משוערת (₪)<input id="cRent" type="number" value="3200"></label>
+<label>הון עצמי (%)<input id="cEquityPct" type="number" value="30"></label>
+<label>ריבית משכנתא שנתית (%)<input id="cRate" type="number" step="0.1" value="4.8"></label>
+<label>תקופת משכנתא (שנים)<input id="cMortYears" type="number" value="25"></label>
+<label>מס רכישה (%)<input id="cTax" type="number" step="0.5" value="8"></label>
+<label>עלויות עסקה נוספות (₪)<input id="cCosts" type="number" value="30000"></label>
+<label>הוצאות שנתיות (₪)<input id="cExpenses" type="number" value="6000"></label>
+<label>שנים עד מימוש / דירה חדשה<input id="cYears" type="number" value="10"></label>
+<label>שווי עתידי צפוי (₪)<input id="cNewValue" type="number" value="2200000"></label>
+<label>שנות בנייה (שכר דירה מהיזם)<input id="cBuildYears" type="number" value="3"></label>
+<label>עליית שכירות שנתית (%)<input id="cRentGrowth" type="number" step="0.5" value="2"></label>
+</div>
+<div class="results" id="calcResults"></div>
+<div class="verdict" id="verdict"></div>
+<table id="scenarioTable"></table>
+<p class="note">החישוב הוא הערכה בלבד ואינו ייעוץ פיננסי או משפטי. לפני קנייה חובה לאמת גוש/חלקה בתוך קו התוכנית, אחוז חתימות, הסכם יזם ותמורה חתומה.</p>
+</section>
+</main>
+
+<dialog id="editDialog">
+<form method="dialog" id="editForm">
+<h3 id="dialogTitle">מודעה</h3>
+<div class="form">
+<label>עיר<input name="city" required></label>
+<label>כתובת<input name="address" required></label>
+<label>מחיר (₪)<input name="price" type="number" required></label>
+<label>חדרים<input name="rooms" type="number" step="0.5"></label>
+<label>מ״ר<input name="sqm" type="number"></label>
+<label>שכירות משוערת (₪)<input name="rent" type="number"></label>
+<label>מטרה<select name="purpose"><option value="living">🏡 מגורים</option><option value="investment">📈 השקעה</option></select></label>
+<label>סוג נכס<select name="type"><option value="pinui">פינוי־בינוי</option><option value="apartment">דירה רגילה</option><option value="house">בית</option><option value="new">דירה על הנייר</option></select></label>
+<label>סטטוס אימות<select name="status"><option value="verified">מאומת</option><option value="partial">מאומת חלקית</option><option value="unverified">לא אומת</option></select></label>
+<label>קישור למודעה<input name="url" type="url"></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:5px;margin-top:12px;font-size:13px;color:var(--muted)">הערות<textarea name="notes" rows="3"></textarea></label>
+<div class="actions"><button value="save" id="saveBtn">שמירה</button><button class="ghost" value="cancel" formnovalidate>ביטול</button></div>
+</form>
+</dialog>
+<script>
+const SEED=[
+{id:1,city:"לוד",address:"הגדוד העברי 8, רמת אשכול",price:990000,rooms:3,sqm:55,rent:3500,status:"partial",url:"https://www.madlan.co.il/listings/Ys69Vsxm8Ig",notes:"תוכנית המתחם תמל/2007 מאושרת. שיוך הבניין לקו התוכנית טרם אומת. שכירות מבוקשת באותו בניין: 3,500 ₪."},
+{id:2,city:"רמלה",address:"צה״ל 6, גיורא",price:1150000,rooms:2,sqm:48,rent:3200,status:"partial",url:"https://www.yad2.co.il/realestate/item/center-and-sharon/96p05fbj",notes:"תוכנית מאושרת מדצמבר 2024 והכתובת בתוכה. פער שטח: 48 מ״ר במודעה מול 40 מ״ר בעסקאות. יזם/חתימות/תמורה לא אומתו."},
+{id:3,city:"לוד",address:"רחל אלתר, מתחם דוד המלך",price:1290000,rooms:2.5,sqm:50,rent:3200,status:"partial",url:"https://www.madlan.co.il/listings/xadX46K19WO",notes:"תוכנית מאושרת. מספר בית לא פורסם — חובה לאמת מספר בית, תת־מתחם, הסכם ותמורה."},
+{id:4,city:"בת ים",address:"קק״ל 15, רמת יוסף",price:1250000,rooms:2,sqm:45,rent:4000,status:"partial",url:"https://www.yad2.co.il/realestate/item/tel-aviv-area/bksa0sw5",notes:"מתחם קק״ל־התחייה, תוכנית 502-1443449, יזם אקרו, במילוי תנאים להפקדה. טענת מוכר: מושכרת ב־4,000 ותמורה 3 חד׳+מרפסת+חניה — לא אומת במסמך."},
+{id:5,city:"חולון",address:"שדרות דב הוז 63",price:1390000,rooms:2,sqm:40,rent:3200,status:"partial",url:"https://www.yad2.co.il/realestate/item/tel-aviv-area/hjpomqkx",notes:"תמ״ל/2045 הופקדה, בהליך סעיף 106ב. יזם הבניין והתמורה לא אומתו."},
+{id:6,city:"חדרה",address:"שבטי ישראל, גבעת אולגה",price:1290000,rooms:3,sqm:50,rent:3000,status:"unverified",url:"https://www.yad2.co.il/realestate/item/coastal-north/5k5q6aij",notes:"כ־900 מ׳ מהחוף, מרפסת 30 מ״ר. טענת פינוי־בינוי מתקדם לא אומתה."},
+{id:11,purpose:"living",relevance:"relevant",city:"רחובות",address:"דירת גן, נפתלי בן אפרים, שכונת אפרים",type:"new",price:4150000,rooms:5,sqm:127,rent:8500,img:"naftali-plan.jpg",videoChunks:12,status:"partial",url:"https://www.facebook.com/reel/1622342916312899/",notes:"פרויקט נפתלי בן אפרים של יסודות איתנים (עסקת קומבינציה, 38% לבעלים): 38 יח״ד — 29 דירות בוטיק ו־9 צמודות קרקע, גוש 3698 חלקה 18, תוכנית רח/402/ג׳. לפי דוח החברה לבורסה (יוני 2026) השיווק החל, הבנייה טרם החלה וטרם נחתמו חוזי מכירה. בנובמבר 2026 ועדת הערר אישרה היתר ל־3 יח״ד בחלק המערבי של המגרש בנפתלי בן אפרים גדסי 19. שכונת אפרים בצפון־מערב רחובות, אופי כפרי וצמודי קרקע; דירת 4 חד׳ בשכונה נמכרה בממוצע כ־2.34M ומושכרת כ־6,400 ₪. לפי תוכנית הדירה: דירת גן 5 חדרים, מגרש 517 דגם A, דירה מס׳ 1, קומת קרקע, שטח דירה כ־127 מ״ר ושטח חצר/גינה פרטית כ־134 מ״ר. המחיר 4.15M נמסר על ידי אמיתי (כ־32,700 ₪ למ״ר בנוי, בלי לשקלל את הגינה); מועד אכלוס טרם אומת. שכירות 8,500 היא הערכה בלבד."},
+];
+const KEY="pinui-binui-listings-v2";
+let listings;try{listings=JSON.parse(localStorage.getItem(KEY))||structuredClone(SEED);for(const sd of SEED){const ex=listings.find(l=>l.id===sd.id);if(!ex)listings.unshift(structuredClone(sd));else if(sd.id===11)Object.assign(ex,structuredClone(sd))}}catch(e){listings=structuredClone(SEED)}
+const fmt=n=>Math.round(n).toLocaleString("he-IL")+" ₪";
+const pct=n=>(n*100).toFixed(1)+"%";
+const statusLabel={verified:"מאומת",partial:"מאומת חלקית",unverified:"לא אומת"};
+const typeLabel={pinui:"פינוי־בינוי",apartment:"דירה רגילה",house:"בית",new:"דירה על הנייר"};
+const purposeLabel={living:"🏡 מגורים",investment:"📈 השקעה"};
+const relevanceLabel={relevant:"רלוונטי",partial:"חלקי",unverified:"",rejected:"פסול"};
+let purposeFilter="";
+function save(){localStorage.setItem(KEY,JSON.stringify(listings))}
+function render(){
+ const q=document.getElementById("search").value.trim(),st=document.getElementById("filterStatus").value,ty=document.getElementById("filterType").value,sort=document.getElementById("sort").value;
+ const rel=document.getElementById("filterRelevance").value;
+ let rows=listings.filter(l=>(!st||l.status===st)&&(!ty||(l.type||"pinui")===ty)&&(!q||(l.city+" "+l.address).includes(q))
+  &&(!purposeFilter||(l.purpose||"investment")===purposeFilter)
+  &&(rel==="all"||(rel==="show"?(l.relevance||"relevant")!=="rejected":(l.relevance||"relevant")===rel)));
+ rows.sort((a,b)=>sort==="price"?(a.price||Infinity)-(b.price||Infinity):sort==="yield"?(b.rent*12/b.price)-(a.rent*12/a.price):(a.sqm?a.price/a.sqm:1e12)-(b.sqm?b.price/b.sqm:1e12));
+ document.getElementById("cards").innerHTML=rows.map(l=>`
+ <article class="card">
+  ${l.img?`<div class="card-img has-photo"><img src="${l.img}" alt="${l.city} ${l.address}"></div>`:`<div class="card-img img-${l.type||"pinui"}"><span>${l.city}</span><span class="icon">${{pinui:"🏗️",apartment:"🏢",house:"🏡",new:"✨"}[l.type||"pinui"]}</span></div>`}
+  <div class="card-body">
+  <h3>${l.address}</h3>
+  <div class="price">${l.price?fmt(l.price):"מחיר לא ידוע"}</div>
+  <span class="badge b-${l.status}">${purposeLabel[l.purpose||"investment"]} · ${typeLabel[l.type||"pinui"]} · ${statusLabel[l.status]}${l.relevance&&l.relevance!=="relevant"?" · "+relevanceLabel[l.relevance]:""}</span>
+  <div class="meta">${l.rooms?l.rooms+" חדרים · ":""}${l.sqm?l.sqm+" מ״ר · ":""}${l.sqm&&l.price?fmt(l.price/l.sqm)+" למ״ר":""}</div>
+  <div class="stats">
+   <div><b>${l.rent?fmt(l.rent):"—"}</b><span>שכירות/חודש</span></div>
+   <div><b>${l.rent?pct(l.rent*12/l.price):"—"}</b><span>תשואה גולמית</span></div>
+   <div><b>${l.rent?fmt(l.rent*12-6000):"—"}</b><span>שכירות שנתית נטו*</span></div>
+  </div>
+  ${l.videoChunks?`<video controls preload="none" ${l.img?`poster="${l.img}"`:""} data-chunks="${l.videoChunks}"></video>`:""}
+  <p class="note">${l.notes||""}</p>
+  <div class="actions">
+   <button onclick="calcFor(${l.id})">🧮 חשב כדאיות</button>
+   ${l.url?`<a class="btn" href="${l.url}" target="_blank" rel="noopener">למודעה</a>`:""}
+   <button class="ghost" onclick="editListing(${l.id})">עריכה</button>
+   <button class="danger" onclick="delListing(${l.id})">מחיקה</button>
+  </div>
+  </div>
+ </article>`).join("")||'<p class="note">אין מודעות תואמות.</p>';
+}
+function pmt(principal,annualRate,years){const r=annualRate/12,n=years*12;return r?principal*r/(1-Math.pow(1+r,-n)):principal/n}
+function balance(principal,annualRate,years,paidYears){const r=annualRate/12,n=years*12,k=Math.min(paidYears*12,n);if(k>=n)return 0;const p=pmt(principal,annualRate,years);return r?principal*Math.pow(1+r,k)-p*((Math.pow(1+r,k)-1)/r):principal-p*k}
+function irr(cfs){let lo=-0.9,hi=3;const npv=r=>cfs.reduce((s,c,t)=>s+c/Math.pow(1+r,t),0);if(npv(hi)>0)return hi;for(let i=0;i<100;i++){const mid=(lo+hi)/2;npv(mid)>0?lo=mid:hi=mid}return (lo+hi)/2}
+function scenario(p){
+ const equity=p.price*p.equityPct+p.price*p.tax+p.costs,loan=p.price*(1-p.equityPct);
+ const monthly=pmt(loan,p.rate,p.mortYears);let cash=-equity;const cfs=[-equity];
+ for(let y=1;y<=p.years;y++){
+   const rentYear=p.rent*12*Math.pow(1+p.rentGrowth,y-1);
+   const cf=rentYear-monthly*12-p.expenses;cash+=cf;cfs.push(cf);
+ }
+ const remaining=balance(loan,p.rate,p.mortYears,p.years);
+ const saleNet=p.newValue-remaining;cash+=saleNet;cfs[cfs.length-1]+=saleNet;
+ return{equity,loan,monthly,cashflowMonthly:p.rent-monthly-p.expenses/12,profit:cash,irr:irr(cfs),remaining,
+  grossYield:p.rent*12/p.price,netYield:(p.rent*12-p.expenses)/p.price};
+}
+function readCalc(){const v=id=>parseFloat(document.getElementById(id).value)||0;return{
+ price:v("cPrice"),rent:v("cRent"),equityPct:v("cEquityPct")/100,rate:v("cRate")/100,mortYears:v("cMortYears")||25,
+ tax:v("cTax")/100,costs:v("cCosts"),expenses:v("cExpenses"),years:Math.max(1,Math.round(v("cYears"))),
+ newValue:v("cNewValue"),buildYears:v("cBuildYears"),rentGrowth:v("cRentGrowth")/100}}
+function calc(){
+ const p=readCalc(),base=scenario(p);
+ const cons=scenario({...p,years:p.years+3,newValue:p.newValue*0.9,rent:p.rent*0.9});
+ const opt=scenario({...p,newValue:p.newValue*1.1,rent:p.rent*1.05});
+ document.getElementById("calcResults").innerHTML=`
+  <div class="result"><span>הון עצמי נדרש (כולל מס ועלויות)</span><b>${fmt(base.equity)}</b></div>
+  <div class="result"><span>משכנתא / החזר חודשי</span><b>${fmt(base.loan)} / ${fmt(base.monthly)}</b></div>
+  <div class="result"><span>תזרים חודשי לפני מס</span><b class="${base.cashflowMonthly>=0?"good":"bad"}">${fmt(base.cashflowMonthly)}</b></div>
+  <div class="result"><span>תשואה גולמית / נטו</span><b>${pct(base.grossYield)} / ${pct(base.netYield)}</b></div>`;
+ const v=document.getElementById("verdict");
+ if(base.irr>=0.08){v.textContent="✅ שווה — בתנאי שהאימות והמסמכים תקינים";v.className="verdict good"}
+ else if(base.irr>=0.05){v.textContent="⚠️ גבולי — תלוי במחיר, בלוח הזמנים ובאימות";v.className="verdict mid"}
+ else{v.textContent="❌ לא שווה במספרים האלה";v.className="verdict bad"}
+ document.getElementById("scenarioTable").innerHTML=`<tr><th>תרחיש</th><th>שנים לדירה חדשה</th><th>רווח כולל משוער</th><th>תשואה שנתית (IRR)</th></tr>
+ <tr><td>שמרני (עיכוב 3 שנים, שווי −10%, שכירות −10%)</td><td>${p.years+3}</td><td>${fmt(cons.profit)}</td><td>${pct(cons.irr)}</td></tr>
+ <tr><td>בסיס</td><td>${p.years}</td><td>${fmt(base.profit)}</td><td>${pct(base.irr)}</td></tr>
+ <tr><td>אופטימי (שווי +10%, שכירות +5%)</td><td>${p.years}</td><td>${fmt(opt.profit)}</td><td>${pct(opt.irr)}</td></tr>`;
+}
+window.calcFor=id=>{const l=listings.find(x=>x.id===id);if(!l)return;
+ document.getElementById("cPrice").value=l.price;document.getElementById("cRent").value=l.rent||0;
+ const mult=(l.type==="pinui"||!l.type)?1.9:1.35;document.getElementById("cNewValue").value=Math.round(l.price*mult/10000)*10000;
+ document.getElementById("calcTitle").textContent=`מחשב עבור: ${l.city} — ${l.address} (${statusLabel[l.status]}). השווי העתידי הונח לפי סוג הנכס — עדכן לפי האזור.`;
+ calc();document.getElementById("calcPanel").scrollIntoView({behavior:"smooth"})};
+let editingId=null;
+window.editListing=id=>{const l=listings.find(x=>x.id===id);editingId=id;const f=document.getElementById("editForm");
+ for(const k of["city","address","price","rooms","sqm","rent","purpose","type","status","url","notes"])f.elements[k].value=l[k]??(k==="type"?"pinui":k==="purpose"?"investment":"");
+ document.getElementById("dialogTitle").textContent="עריכת מודעה";document.getElementById("editDialog").showModal()};
+window.delListing=id=>{if(confirm("למחוק את המודעה?")){listings=listings.filter(x=>x.id!==id);save();render()}};
+document.getElementById("addBtn").onclick=()=>{editingId=null;document.getElementById("editForm").reset();
+ document.getElementById("dialogTitle").textContent="מודעה חדשה";document.getElementById("editDialog").showModal()};
+document.getElementById("editForm").addEventListener("submit",e=>{
+ if(e.submitter&&e.submitter.value==="cancel")return;const f=e.target,d=Object.fromEntries(new FormData(f));
+ for(const k of["price","rooms","sqm","rent"])d[k]=parseFloat(d[k])||0;
+ if(editingId)Object.assign(listings.find(x=>x.id===editingId),d);else listings.unshift({id:Date.now(),...d});
+ save();render()});
+document.getElementById("resetBtn").onclick=()=>{if(confirm("לאפס למודעות המקוריות? שינויים שלך יימחקו.")){listings=structuredClone(SEED);save();render()}};
+document.getElementById("exportBtn").onclick=()=>{const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(listings,null,2)],{type:"application/json"}));a.download="listings.json";a.click()};
+for(const id of["search","filterStatus","filterType","filterRelevance","sort"])document.getElementById(id).addEventListener("input",render);
+document.querySelectorAll("#purposeTabs .tab").forEach(b=>b.onclick=()=>{purposeFilter=b.dataset.purpose;
+ document.querySelectorAll("#purposeTabs .tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+fetch("archive-listings.json").then(r=>r.json()).then(arc=>{
+ for(const a of arc)if(!listings.some(l=>l.id===a.id))listings.push(a);
+ render();
+}).catch(()=>{});
+document.querySelectorAll("#calcPanel input").forEach(i=>i.addEventListener("input",calc));
+render();calc();
+document.querySelectorAll("video[data-chunks]").forEach(async v=>{
+ const n=parseInt(v.dataset.chunks),parts=[];
+ for(let i=0;i<n;i++){const r=await fetch("video/part-"+String(i).padStart(2,"0")+".bin");parts.push(await r.arrayBuffer())}
+ v.src=URL.createObjectURL(new Blob(parts,{type:"video/mp4"}));
+});
+</script>
+</body>
+</html>
